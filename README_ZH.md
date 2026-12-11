@@ -1,6 +1,6 @@
 # Yii2 REST 数据库连接组件
 
-本组件将 Yii2 数据库 API 连接到 REST SQL 服务。请明确选择树模型或表模型；连接会将请求路由到对应的 REST 接口。
+本组件将 Yii2 数据库 API 连接到 REST SQL 服务。请明确选择树模型或表模型；连接会将请求路由到对应的 REST 接口。本仓库只提供 Apache IoTDB 的 Yii2 provider。
 
 ## 连接配置
 
@@ -80,7 +80,3 @@ php tests/iotdb/ProviderTest.php
 ```
 
 测试通过注入本地传输回调运行，不会连接数据库。设置 `IOTDB_TEST_REST_URL` 可启用可选的表模型真实服务往返测试。
-
-## 上游来源
-
-本项目是 [`bearlord/yii2-tdengine`](https://github.com/bearlord/yii2-tdengine) 的 Apache IoTDB 对应实现，该上游是面向 TDengine 的 ORM 集成。上游采用 BSD-3-Clause 协议，本项目改编自上游的部分沿用该协议，署名见 [NOTICE](NOTICE)。
