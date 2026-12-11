@@ -80,3 +80,7 @@ php tests/iotdb/ProviderTest.php
 ```
 
 测试通过注入本地传输回调运行，不会连接数据库。设置 `IOTDB_TEST_REST_URL` 可启用可选的表模型真实服务往返测试。
+
+## 上游来源
+
+本项目是 [`bearlord/yii2-tdengine`](https://github.com/bearlord/yii2-tdengine) 的 Apache IoTDB 对应实现，该上游是面向 TDengine 的ORM集成。上游采用 BSD-3-Clause 协议，本项目改编自上游的部分沿用该协议，署名见 [NOTICE](NOTICE)。

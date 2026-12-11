@@ -102,3 +102,7 @@ php tests/iotdb/ProviderTest.php
 
 The test uses an injected local transport and does not contact a database. Set
 `IOTDB_TEST_REST_URL` to run its optional isolated Table model round trip.
+
+## Provenance
+
+This project is the Apache IoTDB counterpart of [`bearlord/yii2-tdengine`](https://github.com/bearlord/yii2-tdengine), a TDengine ORM provider integration. Upstream is licensed under BSD-3-Clause; any upstream code adapted for IoTDB remains under that license. Attribution is recorded in [NOTICE](NOTICE).
