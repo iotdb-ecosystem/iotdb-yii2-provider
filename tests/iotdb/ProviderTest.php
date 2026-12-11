@@ -1,9 +1,11 @@
 <?php
 
 $projectRoot = dirname(dirname(__DIR__));
+// The framework runtime is located from the installed package unless a source
+// checkout is pinned explicitly through YII2_FRAMEWORK_PATH.
 $frameworkPath = getenv('YII2_FRAMEWORK_PATH');
 if ($frameworkPath) {
-    require rtrim($frameworkPath, '\\/') . '/framework/Yii.php';
+    $yiiRuntime = rtrim($frameworkPath, '\\/') . '/framework/Yii.php';
     $iotdbPath = $projectRoot . '/src/db/iotdb/';
     spl_autoload_register(function ($class) use ($iotdbPath) {
         $prefix = 'yii\\db\\iotdb\\';
@@ -16,7 +18,13 @@ if ($frameworkPath) {
     }, true, true);
 } else {
     require $projectRoot . '/vendor/autoload.php';
+    $yiiRuntime = $projectRoot . '/vendor/yiisoft/yii2/Yii.php';
 }
+if (!is_file($yiiRuntime)) {
+    fwrite(STDERR, "Cannot find the Yii2 runtime at {$yiiRuntime}; run composer install or set YII2_FRAMEWORK_PATH.\n");
+    exit(1);
+}
+require $yiiRuntime;
 
 use yii\db\Exception;
 use yii\base\NotSupportedException;
