@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'   # composer.json requires php >=8.1
+          coverage: none
+      - name: Install dependencies
+        run: |
+          # yiisoft/yii2 pulls bower-asset packages and ships a Composer plugin,
+          # so the asset repository and the plugin allowlist are set per run.
+          composer config repositories.asset-packagist composer https://asset-packagist.org
+          composer config --no-plugins allow-plugins.yiisoft/yii2-composer true
+          composer install --no-interaction --prefer-dist
+      - name: Lint
+        run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test
+        run: |
+          # tests/iotdb/ProviderTest.php only requires vendor/autoload.php, which
+          # leaves class Yii undefined; preload it for this test run.
+          cat > "$RUNNER_TEMP/yii-bootstrap.php" <<'PHP'
+          <?php
+          require getcwd() . '/vendor/autoload.php';
+          require getcwd() . '/vendor/yiisoft/yii2/Yii.php';
+          PHP
+          php -d auto_prepend_file="$RUNNER_TEMP/yii-bootstrap.php" tests/iotdb/ProviderTest.php
